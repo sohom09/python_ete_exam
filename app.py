@@ -357,9 +357,9 @@ def get_plot_colors() -> dict[str, str]:
         return {
             "bg": "#0F172A",
             "panel": "#1E293B",
-            "text": "#F1F5F9",
-            "muted": "#94A3B8",
-            "grid": "#334155",
+            "text": "#FFFFFF",
+            "muted": "#CBD5E1",
+            "grid": "#475569",
             "primary": "#60A5FA",
             "secondary": "#34D399",
             "accent": "#A78BFA",
@@ -431,7 +431,7 @@ def build_gender_bar_chart(filtered_df: pd.DataFrame, colors: dict[str, str]) ->
         fontsize=9.5,
         fontweight="normal",
     )
-    ax.set_ylabel("Average Exam Score", fontsize=9.5)
+    ax.set_ylabel("Average Exam Score", fontsize=9.5, color=colors["text"])
     ax.grid(axis="y", color=colors["grid"], linestyle="--", alpha=0.6, zorder=1)
     ax.set_axisbelow(True)
 
@@ -453,7 +453,14 @@ def build_gender_bar_chart(filtered_df: pd.DataFrame, colors: dict[str, str]) ->
             },
         )
 
-    ax.set_title("Average Exam Score by Gender", fontsize=11.5, fontweight="bold", pad=12, loc="left")
+    ax.set_title(
+        "Average Exam Score by Gender",
+        fontsize=11.5,
+        fontweight="bold",
+        color=colors["text"],
+        pad=12,
+        loc="left",
+    )
 
     fig.tight_layout()
     return fig
@@ -628,12 +635,19 @@ def build_score_histogram(filtered_df: pd.DataFrame, colors: dict[str, str]) -> 
         zorder=6,
     )
 
-    ax.set_xlabel("Exam Score (colored by performance tier: <60, 60–79, >=80)", fontsize=9)
-    ax.set_ylabel("Number of Students", fontsize=9.5)
+    ax.set_xlabel("Exam Score (colored by performance tier: <60, 60–79, >=80)", fontsize=9, color=colors["text"])
+    ax.set_ylabel("Number of Students", fontsize=9.5, color=colors["text"])
     ax.grid(axis="y", color=colors["grid"], linestyle="--", alpha=0.6, zorder=1)
     ax.set_axisbelow(True)
 
-    ax.set_title("Distribution of Exam Scores", fontsize=11.5, fontweight="bold", pad=18, loc="left")
+    ax.set_title(
+        "Distribution of Exam Scores",
+        fontsize=11.5,
+        fontweight="bold",
+        color=colors["text"],
+        pad=18,
+        loc="left",
+    )
     ax.text(
         0.0,
         1.02,
@@ -711,12 +725,19 @@ def build_hours_scatter_plot(filtered_df: pd.DataFrame, colors: dict[str, str]) 
         )
         subtitle = f"Slope: +{slope:.2f} pts/hr  |  R² = {r_squared:.2f}  |  Shaded band: ±1 SD"
 
-    ax.set_xlabel("Hours Studied per Week", fontsize=9.5)
-    ax.set_ylabel("Exam Score", fontsize=9.5)
+    ax.set_xlabel("Hours Studied per Week", fontsize=9.5, color=colors["text"])
+    ax.set_ylabel("Exam Score", fontsize=9.5, color=colors["text"])
     ax.grid(True, color=colors["grid"], linestyle="--", alpha=0.5, zorder=1)
     ax.set_axisbelow(True)
 
-    ax.set_title("Hours Studied vs. Exam Score", fontsize=11.5, fontweight="bold", pad=18, loc="left")
+    ax.set_title(
+        "Hours Studied vs. Exam Score",
+        fontsize=11.5,
+        fontweight="bold",
+        color=colors["text"],
+        pad=18,
+        loc="left",
+    )
     ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=8.5, color=colors["muted"])
 
     leg = ax.legend(
